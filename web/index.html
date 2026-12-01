@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FraudShield</title>
+<meta name="description" content="Real-time payment fraud detection: rules + ML scoring, explanations, analyst review, drift monitoring and safe model rollout.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l11 4v9c0 7-4.7 12.4-11 15C9.7 27.4 5 22 5 15V6z' fill='%233b82f6'/%3E%3Cpath d='M11 16l4 4 7-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+<div class="demo-bar" id="demo-bar" hidden></div>
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="brand" href="#/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l11 4v9c0 7-4.7 12.4-11 15C9.7 27.4 5 22 5 15V6z" fill="currentColor"/><path d="M11 16l4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>FraudShield</span>
+    </a>
+    <nav id="menu">
+      <a href="#/" data-route="live"><span class="ico">◉</span>Live</a>
+      <a href="#/payments" data-route="payments"><span class="ico">≡</span>Payments</a>
+      <a href="#/reviews" data-route="reviews"><span class="ico">⚑</span>Review queue <b class="count" id="nav-reviews"></b></a>
+      <a href="#/monitoring" data-route="monitoring"><span class="ico">∿</span>Model monitoring <b class="dot" id="nav-drift"></b></a>
+      <a href="#/rules" data-route="rules"><span class="ico">⚙</span>Rules</a>
+      <a href="#/models" data-route="models"><span class="ico">⇪</span>Models &amp; rollout</a>
+      <a href="#/api" data-route="api"><span class="ico">⌁</span>Scoring API</a>
+    </nav>
+    <div class="side-foot">
+      <div class="sim-pill" id="sim-pill">connecting…</div>
+      <p>All payments are simulated. No real cards or money.</p>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+    <header class="top">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu">☰</button>
+      <h1 id="page-title">Live</h1>
+      <div class="top-right">
+        <span class="model-chip" id="model-chip"></span>
+        <button class="icon-btn" id="theme-btn" aria-label="Toggle theme">◐</button>
+      </div>
+    </header>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <section id="content" class="content"></section>
+  </main>
+</div>
+<script src="static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+[project]
+name = "fraudshield"
+version = "0.1.0"
+description = "Real-time payment fraud detection: rules + ML scoring, explanations, analyst review, drift monitoring and safe model rollout (simulated data)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "fastapi==0.115.12",
+  "uvicorn==0.34.2",
+  "scikit-learn==1.6.1",
+  "numpy==2.2.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.5", "httpx==0.28.1", "ruff==0.11.8"]
+
+[project.scripts]
+fraudshield = "fraudshield.__main__:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["fraudshield"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning:starlette.*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# B008: Depends()/Query() in defaults is FastAPI's documented pattern. UP038: style only.
+ignore = ["E501", "B008", "UP038"]

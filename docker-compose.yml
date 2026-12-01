@@ -1,0 +1,15 @@
+services:
+  fraudshield:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"   # local only; put a TLS proxy in front before exposing it
+    environment:
+      FRAUDSHIELD_SIM_RATE: "25"
+      # Set a token before exposing the dashboard beyond your machine:
+      # FRAUDSHIELD_API_TOKEN: "change-me"
+    volumes:
+      - fraudshield-data:/data
+    restart: unless-stopped
+
+volumes:
+  fraudshield-data:
